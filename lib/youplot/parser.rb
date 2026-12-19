@@ -56,6 +56,10 @@ module YouPlot
       @config = YAML.load_file(config_file)
     end
 
+    def height_from_data?
+      %i[bar barplot count c hist histogram box boxplot].include?(command)
+    end
+
     # Resolve options by applying the following priority:
     # 1. CLI options  -- cli_val = @options[k]
     # 2. Config file  -- cfg_val = @config[k.to_s]
@@ -90,6 +94,8 @@ module YouPlot
       @options[:pass] = $stdout if @options[:pass] == '-'
 
       @params.members.each do |k|
+        next if k == :height && height_from_data?
+
         cfg_val = @config && @config[k.to_s]
         cli_val = @params[k]
         # no def_val for params
@@ -134,7 +140,8 @@ module YouPlot
         parser.on('-w', '--width INT', Numeric, 'number of characters per row') do |v|
           params.width = v
         end
-        parser.on('-h', '--height INT', Numeric, 'number of rows') do |v|
+        height_help = height_from_data? ? 'height is determined by the data (not adjustable)' : 'number of rows'
+        parser.on('-h', '--height INT', Numeric, height_help) do |v|
           params.height = v
         end
         border_options = UnicodePlot::BORDER_MAP.keys.join(', ')
@@ -422,6 +429,14 @@ module YouPlot
       rescue OptionParser::ParseError => e
         warn "YouPlot: #{e.message}"
         exit 1 if YouPlot.run_as_executable?
+      end
+
+      if params.height && height_from_data?
+        message = "YouPlot: #{command} does not support -h/--height. Height is determined by the data."
+        raise Error, message unless YouPlot.run_as_executable?
+
+        warn message
+        exit 1
       end
 
       # Read config after CLI parsing, then resolve: defaults < config < CLI.
