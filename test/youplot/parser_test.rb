@@ -64,6 +64,33 @@ class YouPlotParserTest < Test::Unit::TestCase
     end
   end
 
+  test :configured_height_only_applies_to_plots_with_adjustable_height do
+    with_temp_config("height: 12\nwidth: 60\n") do |path|
+      %w[bar barplot count c hist histogram box boxplot].each do |command|
+        parser = YouPlot::Parser.new
+        parser.parse_options([command, '--config', path])
+        assert_nil parser.params.height, command
+        assert_equal 60, parser.params.width, command
+      end
+
+      parser = YouPlot::Parser.new
+      parser.parse_options(['line', '--config', path])
+      assert_equal 12, parser.params.height
+    end
+  end
+
+  test :explicit_height_for_data_sized_plots do
+    [%w[count -h 80], %w[--height 10 bar]].each do |args|
+      error = assert_raise(YouPlot::Parser::Error) { YouPlot::Parser.new.parse_options(args) }
+      assert_match(/--height/, error.message)
+    end
+  end
+
+  test :bar_help_explains_that_the_data_determines_height do
+    help = capture_stdout { YouPlot::Parser.new.parse_options(%w[bar --help]) }
+    assert_match(/height.*determined by the data/, help)
+  end
+
   test :explicit_config_file_overrides_default_search do
     Dir.mktmpdir do |dir|
       Dir.chdir(dir) do
