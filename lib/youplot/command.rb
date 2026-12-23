@@ -143,7 +143,12 @@ module YouPlot
       @data = progressive_update_data(row)
       return 0 if @data.nil?
 
-      plot = create_plot
+      begin
+        plot = create_plot
+      rescue Backends::UnicodePlot::NoDataError
+        # Wait for the first row that has a value.
+        return 0
+      end
       output_plot_progressive(plot)
     end
 

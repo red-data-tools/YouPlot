@@ -102,4 +102,27 @@ class YouPlotProgressiveTest < Test::Unit::TestCase
     assert_nil expected
     assert_nil actual
   end
+
+  test 'progressive waits for the first row with a value' do
+    %i[histogram boxplot line lines].each do |name|
+      command = YouPlot::Command.new([])
+      command.command = name
+      command.params = YouPlot::Parameters.new
+      command.options = build_options(delimiter: ',', headers: false, transpose: false)
+
+      assert_equal 0, command.send(:main_progressive, " , \n")
+      assert_operator command.send(:main_progressive, "1,20\n"), :>, 0
+    end
+  end
+
+  test 'progressive keeps the names when the first series starts later' do
+    command = YouPlot::Command.new([])
+    command.command = :lines
+    command.params = YouPlot::Parameters.new
+    command.options = build_options(delimiter: ',', headers: true, transpose: false)
+
+    %W[x,a,b\n 1,,20\n 2,21,22\n].each { |line| command.send(:main_progressive, line) }
+    last_frame = command.options[:output].string.split("\e[0J").last.gsub(/\e\[[\d;]*[A-Za-z]/, '')
+    assert_match(/│ a *\n.*│ b *$/, last_frame)
+  end
 end
