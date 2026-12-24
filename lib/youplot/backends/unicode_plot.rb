@@ -33,6 +33,9 @@ module YouPlot
     module UnicodePlot
       class Error < StandardError; end
 
+      # Raised when all values are missing.
+      class NoDataError < ArgumentError; end
+
       module_function
 
       def barplot(data, params, fmt = nil, count: false, reverse: false)
@@ -88,8 +91,32 @@ module YouPlot
         headers = data.headers
         series = data.series
         params.title ||= data.headers[0] if headers
-        values = series[0].map(&:to_f)
+        values = present_values(series[0])
+        raise_if_no_data(values)
         ::UnicodePlot.histogram(values, **params.to_hc)
+      end
+
+      # An empty cell is a missing value, not a zero.
+      def missing?(value)
+        value.to_s.strip.empty?
+      end
+
+      def present_values(series)
+        series.reject { |v| missing?(v) }.map(&:to_f)
+      end
+
+      # Keep the points that have both an x and a y value.
+      def present_points(xs, ys, for_line: false)
+        points = xs.zip(ys).reject { |point| point.any? { |v| missing?(v) } }
+        return if points.empty?
+
+        # The line renderer treats a single pair as the intercept and slope.
+        points *= 2 if for_line && points.size == 1 && xs.size > 1
+        points.map { |point| point.map(&:to_f) }.transpose
+      end
+
+      def raise_if_no_data(data)
+        raise NoDataError, 'There are no values to plot.' if data.nil? || data.empty?
       end
 
       def line(data, params, fmt = nil)
@@ -98,8 +125,9 @@ module YouPlot
         if series.size == 1
           # If there is only one series, it is assumed to be sequential data.
           params.ylabel ||= headers[0] if headers
-          y = series[0].map(&:to_f)
-          ::UnicodePlot.lineplot(y, **params.to_hc)
+          points = present_points((1..series[0].size).to_a, series[0], for_line: true)
+          raise_if_no_data(points)
+          ::UnicodePlot.lineplot(*points, **params.to_hc)
         else
           # If there are 2 or more series...
           if fmt == 'yx'
@@ -115,9 +143,9 @@ module YouPlot
             params.xlabel ||= headers[x_col]
             params.ylabel ||= headers[y_col]
           end
-          x = series[x_col].map(&:to_f)
-          y = series[y_col].map(&:to_f)
-          ::UnicodePlot.lineplot(x, y, **params.to_hc)
+          points = present_points(series[x_col], series[y_col], for_line: true)
+          raise_if_no_data(points)
+          ::UnicodePlot.lineplot(*points, **params.to_hc)
         end
       end
 
@@ -126,36 +154,32 @@ module YouPlot
       end
 
       def plot_xyy(data, method1, params)
-        headers = data.headers
-        series = data.series
-        method2 = get_method2(method1)
-        series.map! { |s| s.map(&:to_f) }
-        if headers
-          params.name   ||= headers[1]
-          params.xlabel ||= headers[0]
-        end
-        params.xlim ||= series[0].flatten.minmax # why need?
-        params.ylim ||= series[1..-1].flatten.minmax # why need?
-        plot = ::UnicodePlot.public_send(method1, series[0], series[1], **params.to_hc)
-        2.upto(series.size - 1) do |i|
-          ::UnicodePlot.public_send(method2, plot, series[0], series[i], name: headers&.[](i))
-        end
-        plot
+        x, *ys = data.series
+        params.xlabel ||= data.headers[0] if data.headers
+        plot_pairs(ys.map { |y| [x, y] }, data.headers&.drop(1), method1, params)
       end
 
       def plot_xyxy(data, method1, params)
-        headers = data.headers
-        series2 = data.series
-                      .map { |s| s.map(&:to_f) }
-                      .each_slice(2).to_a
+        names = data.headers&.each_slice(2)&.map(&:first)
+        plot_pairs(data.series.each_slice(2), names, method1, params)
+      end
+
+      def plot_pairs(pairs, names, method1, params)
+        for_line = method1 == :lineplot
+        # Leave out a series without any points.
+        series = pairs.each_with_index.map do |(x, y), i|
+          points = present_points(x, y, for_line: for_line)
+          [*points, names&.[](i)] if points
+        end.compact
+        raise_if_no_data(series)
+
+        params.xlim ||= series.flat_map { |x, _, _| x }.minmax # why need?
+        params.ylim ||= series.flat_map { |_, y, _| y }.minmax # why need?
+        x1, y1, name1 = series.shift
+        plot = ::UnicodePlot.public_send(method1, x1, y1, **{ name: name1 }.merge(params.to_hc))
         method2 = get_method2(method1)
-        params.name ||= headers[0] if headers
-        params.xlim ||= series2.map(&:first).flatten.minmax # why need?
-        params.ylim ||= series2.map(&:last).flatten.minmax # why need?
-        x1, y1 = series2.shift
-        plot = ::UnicodePlot.public_send(method1, x1, y1, **params.to_hc)
-        series2.each_with_index do |(xi, yi), i|
-          ::UnicodePlot.public_send(method2, plot, xi, yi, name: headers&.[]((i + 1) * 2))
+        series.each do |xi, yi, name|
+          ::UnicodePlot.public_send(method2, plot, xi, yi, name: name)
         end
         plot
       end
@@ -192,7 +216,12 @@ module YouPlot
         headers = data.headers
         series = data.series
         headers ||= (1..series.size).map(&:to_s)
-        series.map! { |s| s.map(&:to_f) }
+        series = series.map { |s| present_values(s) }
+        # No box for a column without any values.
+        boxes = headers.zip(series).reject { |_, s| s.empty? }
+        raise_if_no_data(boxes)
+
+        headers, series = boxes.transpose
         ::UnicodePlot.boxplot(headers, series, **params.to_hc)
       end
 
