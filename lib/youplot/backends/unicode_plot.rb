@@ -106,12 +106,12 @@ module YouPlot
       end
 
       # Keep the points that have both an x and a y value.
-      def present_points(xs, ys)
+      def present_points(xs, ys, for_line: false)
         points = xs.zip(ys).reject { |point| point.any? { |v| missing?(v) } }
         return if points.empty?
 
-        # UnicodePlot takes a single pair for the intercept and slope of a line.
-        points *= 2 if points.size == 1 && xs.size > 1
+        # The line renderer treats a single pair as the intercept and slope.
+        points *= 2 if for_line && points.size == 1 && xs.size > 1
         points.map { |point| point.map(&:to_f) }.transpose
       end
 
@@ -125,7 +125,7 @@ module YouPlot
         if series.size == 1
           # If there is only one series, it is assumed to be sequential data.
           params.ylabel ||= headers[0] if headers
-          points = present_points((1..series[0].size).to_a, series[0])
+          points = present_points((1..series[0].size).to_a, series[0], for_line: true)
           raise_if_no_data(points)
           ::UnicodePlot.lineplot(*points, **params.to_hc)
         else
@@ -143,7 +143,7 @@ module YouPlot
             params.xlabel ||= headers[x_col]
             params.ylabel ||= headers[y_col]
           end
-          points = present_points(series[x_col], series[y_col])
+          points = present_points(series[x_col], series[y_col], for_line: true)
           raise_if_no_data(points)
           ::UnicodePlot.lineplot(*points, **params.to_hc)
         end
@@ -165,9 +165,10 @@ module YouPlot
       end
 
       def plot_pairs(pairs, names, method1, params)
+        for_line = method1 == :lineplot
         # Leave out a series without any points.
         series = pairs.each_with_index.map do |(x, y), i|
-          points = present_points(x, y)
+          points = present_points(x, y, for_line: for_line)
           [*points, names&.[](i)] if points
         end.compact
         raise_if_no_data(series)
