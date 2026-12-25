@@ -678,7 +678,8 @@
 74
 75
 76
-77</pre>
+77
+78</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 41</span>
@@ -691,6 +692,7 @@
     <span class='id identifier rubyid_series'>series</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="../../YouPlot.html" title="YouPlot (module)">YouPlot</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="../Aggregation.html" title="YouPlot::Aggregation (module)">Aggregation</a></span></span><span class='period'>.</span><span class='id identifier rubyid_count_values'><span class='object_link'><a href="../Aggregation.html#count_values-class_method" title="YouPlot::Aggregation.count_values (method)">count_values</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_series'>series</span><span class='lbracket'>[</span><span class='int'>0</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='label'>reverse:</span> <span class='id identifier rubyid_reverse'>reverse</span><span class='rparen'>)</span>
     <span class='id identifier rubyid_params'>params</span><span class='period'>.</span><span class='id identifier rubyid_title'>title</span> <span class='op'>=</span> <span class='id identifier rubyid_headers'>headers</span><span class='lbracket'>[</span><span class='int'>0</span><span class='rbracket'>]</span> <span class='kw'>if</span> <span class='id identifier rubyid_headers'>headers</span>
   <span class='kw'>end</span>
+  <span class='id identifier rubyid_raise_if_no_data'>raise_if_no_data</span><span class='lparen'>(</span><span class='id identifier rubyid_series'>series</span><span class='period'>.</span><span class='id identifier rubyid_find'>find</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_column'>column</span><span class='op'>|</span> <span class='op'>!</span><span class='id identifier rubyid_column'>column</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span> <span class='rbrace'>}</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_series'>series</span><span class='period'>.</span><span class='id identifier rubyid_size'>size</span> <span class='op'>==</span> <span class='int'>1</span>
     <span class='comment'># If there is only one series.use the line number for label.
 </span>    <span class='id identifier rubyid_params'>params</span><span class='period'>.</span><span class='id identifier rubyid_title'>title</span> <span class='op'>||=</span> <span class='id identifier rubyid_headers'>headers</span><span class='lbracket'>[</span><span class='int'>0</span><span class='rbracket'>]</span> <span class='kw'>if</span> <span class='id identifier rubyid_headers'>headers</span>
@@ -740,7 +742,6 @@
       <pre class="lines">
 
 
-217
 218
 219
 220
@@ -751,10 +752,11 @@
 225
 226
 227
-228</pre>
+228
+229</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 217</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 218</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_boxplot'>boxplot</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_headers'>headers</span> <span class='op'>=</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_headers'>headers</span>
@@ -788,14 +790,14 @@
       <pre class="lines">
 
 
-250
 251
 252
 253
-254</pre>
+254
+255</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 250</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 251</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_check_series_size'>check_series_size</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_fmt'>fmt</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_series'>series</span> <span class='op'>=</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_series'>series</span>
@@ -822,7 +824,6 @@
       <pre class="lines">
 
 
-230
 231
 232
 233
@@ -840,10 +841,11 @@
 245
 246
 247
-248</pre>
+248
+249</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 230</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 231</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_colors'>colors</span><span class='lparen'>(</span><span class='id identifier rubyid_color_names'>color_names</span> <span class='op'>=</span> <span class='kw'>false</span><span class='rparen'>)</span>
   <span class='comment'># FIXME
@@ -884,13 +886,13 @@
       <pre class="lines">
 
 
-212
 213
 214
-215</pre>
+215
+216</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 212</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 213</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_density'>density</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_fmt'>fmt</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>xyy</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='id identifier rubyid_check_series_size'>check_series_size</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_fmt'>fmt</span><span class='rparen'>)</span>
@@ -916,12 +918,12 @@
       <pre class="lines">
 
 
-152
 153
-154</pre>
+154
+155</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 152</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 153</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_get_method2'>get_method2</span><span class='lparen'>(</span><span class='id identifier rubyid_method1'>method1</span><span class='rparen'>)</span>
   <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_method1'>method1</span><span class='embexpr_end'>}</span><span class='tstring_content'>!</span><span class='tstring_end'>&quot;</span></span><span class='period'>.</span><span class='id identifier rubyid_to_sym'>to_sym</span>
@@ -946,17 +948,17 @@
       <pre class="lines">
 
 
-90
 91
 92
 93
 94
 95
 96
-97</pre>
+97
+98</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 90</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 91</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_histogram'>histogram</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_headers'>headers</span> <span class='op'>=</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_headers'>headers</span>
@@ -1008,13 +1010,13 @@
       <pre class="lines">
 
 
-80
 81
 82
-83</pre>
+83
+84</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 80</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 81</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_integer_display_values?'>integer_display_values?</span><span class='lparen'>(</span><span class='id identifier rubyid_values'>values</span><span class='comma'>,</span> <span class='id identifier rubyid_raw_values'>raw_values</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_values'>values</span><span class='period'>.</span><span class='id identifier rubyid_all?'>all?</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_v'>v</span><span class='op'>|</span> <span class='id identifier rubyid_v'>v</span><span class='period'>.</span><span class='id identifier rubyid_finite?'>finite?</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_v'>v</span> <span class='op'>==</span> <span class='id identifier rubyid_v'>v</span><span class='period'>.</span><span class='id identifier rubyid_to_i'>to_i</span> <span class='rbrace'>}</span> <span class='op'>&amp;&amp;</span>
@@ -1062,13 +1064,13 @@
       <pre class="lines">
 
 
-85
 86
 87
-88</pre>
+88
+89</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 85</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 86</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_integer_literal?'>integer_literal?</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
   <span class='comment'># Matches &quot;3&quot; and &quot;-12&quot;, but not &quot;3.0&quot;.
@@ -1094,7 +1096,6 @@
       <pre class="lines">
 
 
-122
 123
 124
 125
@@ -1122,10 +1123,11 @@
 147
 148
 149
-150</pre>
+150
+151</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 122</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 123</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_line'>line</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_fmt'>fmt</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_headers'>headers</span> <span class='op'>=</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_headers'>headers</span>
@@ -1176,13 +1178,13 @@
       <pre class="lines">
 
 
-202
 203
 204
-205</pre>
+205
+206</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 202</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 203</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_lines'>lines</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_fmt'>fmt</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>xyy</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='id identifier rubyid_check_series_size'>check_series_size</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_fmt'>fmt</span><span class='rparen'>)</span>
@@ -1230,12 +1232,12 @@
       <pre class="lines">
 
 
-100
 101
-102</pre>
+102
+103</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 100</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 101</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_missing?'>missing?</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_value'>value</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='period'>.</span><span class='id identifier rubyid_strip'>strip</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
@@ -1260,7 +1262,6 @@
       <pre class="lines">
 
 
-189
 190
 191
 192
@@ -1271,10 +1272,11 @@
 197
 198
 199
-200</pre>
+200
+201</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 189</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 190</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_plot_fmt'>plot_fmt</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_fmt'>fmt</span><span class='comma'>,</span> <span class='id identifier rubyid_method1'>method1</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span>
   <span class='kw'>case</span> <span class='id identifier rubyid_fmt'>fmt</span>
@@ -1308,7 +1310,6 @@
       <pre class="lines">
 
 
-167
 168
 169
 170
@@ -1328,10 +1329,11 @@
 184
 185
 186
-187</pre>
+187
+188</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 167</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 168</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_plot_pairs'>plot_pairs</span><span class='lparen'>(</span><span class='id identifier rubyid_pairs'>pairs</span><span class='comma'>,</span> <span class='id identifier rubyid_names'>names</span><span class='comma'>,</span> <span class='id identifier rubyid_method1'>method1</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_for_line'>for_line</span> <span class='op'>=</span> <span class='id identifier rubyid_method1'>method1</span> <span class='op'>==</span> <span class='symbol'>:lineplot</span>
@@ -1374,13 +1376,13 @@
       <pre class="lines">
 
 
-162
 163
 164
-165</pre>
+165
+166</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 162</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 163</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_plot_xyxy'>plot_xyxy</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_method1'>method1</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_names'>names</span> <span class='op'>=</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_headers'>headers</span><span class='op'>&amp;.</span><span class='id identifier rubyid_each_slice'>each_slice</span><span class='lparen'>(</span><span class='int'>2</span><span class='rparen'>)</span><span class='op'>&amp;.</span><span class='id identifier rubyid_map'>map</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='symbol'>:first</span><span class='rparen'>)</span>
@@ -1406,14 +1408,14 @@
       <pre class="lines">
 
 
-156
 157
 158
 159
-160</pre>
+160
+161</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 156</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 157</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_plot_xyy'>plot_xyy</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_method1'>method1</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='op'>*</span><span class='id identifier rubyid_ys'>ys</span> <span class='op'>=</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_series'>series</span>
@@ -1449,17 +1451,17 @@
       <pre class="lines">
 
 
-109
 110
 111
 112
 113
 114
 115
-116</pre>
+116
+117</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 109</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 110</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_present_points'>present_points</span><span class='lparen'>(</span><span class='id identifier rubyid_xs'>xs</span><span class='comma'>,</span> <span class='id identifier rubyid_ys'>ys</span><span class='comma'>,</span> <span class='label'>for_line:</span> <span class='kw'>false</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_points'>points</span> <span class='op'>=</span> <span class='id identifier rubyid_xs'>xs</span><span class='period'>.</span><span class='id identifier rubyid_zip'>zip</span><span class='lparen'>(</span><span class='id identifier rubyid_ys'>ys</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_reject'>reject</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_point'>point</span><span class='op'>|</span> <span class='id identifier rubyid_point'>point</span><span class='period'>.</span><span class='id identifier rubyid_any?'>any?</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_v'>v</span><span class='op'>|</span> <span class='id identifier rubyid_missing?'>missing?</span><span class='lparen'>(</span><span class='id identifier rubyid_v'>v</span><span class='rparen'>)</span> <span class='rbrace'>}</span> <span class='rbrace'>}</span>
@@ -1489,12 +1491,12 @@
       <pre class="lines">
 
 
-104
 105
-106</pre>
+106
+107</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 104</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 105</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_present_values'>present_values</span><span class='lparen'>(</span><span class='id identifier rubyid_series'>series</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_series'>series</span><span class='period'>.</span><span class='id identifier rubyid_reject'>reject</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_v'>v</span><span class='op'>|</span> <span class='id identifier rubyid_missing?'>missing?</span><span class='lparen'>(</span><span class='id identifier rubyid_v'>v</span><span class='rparen'>)</span> <span class='rbrace'>}</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='symbol'>:to_f</span><span class='rparen'>)</span>
@@ -1541,12 +1543,12 @@
       <pre class="lines">
 
 
-118
 119
-120</pre>
+120
+121</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 118</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 119</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_raise_if_no_data'>raise_if_no_data</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_raise'>raise</span> <span class='const'><span class='object_link'><a href="UnicodePlot/NoDataError.html" title="YouPlot::Backends::UnicodePlot::NoDataError (class)">NoDataError</a></span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>There are no values to plot.</span><span class='tstring_end'>&#39;</span></span> <span class='kw'>if</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_nil?'>nil?</span> <span class='op'>||</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
@@ -1571,7 +1573,6 @@
       <pre class="lines">
 
 
-267
 268
 269
 270
@@ -1582,10 +1583,11 @@
 275
 276
 277
-278</pre>
+278
+279</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 267</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 268</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_raise_if_odd_series_for_xyxy'>raise_if_odd_series_for_xyxy</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_fmt'>fmt</span><span class='comma'>,</span> <span class='id identifier rubyid_series'>series</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>unless</span> <span class='id identifier rubyid_fmt'>fmt</span> <span class='op'>==</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>xyxy</span><span class='tstring_end'>&#39;</span></span>
@@ -1619,7 +1621,6 @@
       <pre class="lines">
 
 
-256
 257
 258
 259
@@ -1628,10 +1629,11 @@
 262
 263
 264
-265</pre>
+265
+266</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 256</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 257</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_raise_if_single_series'>raise_if_single_series</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_series'>series</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_warn'>warn</span> <span class='heredoc_beg'>&lt;&lt;~EOS</span>
@@ -1663,13 +1665,13 @@
       <pre class="lines">
 
 
-280
 281
 282
-283</pre>
+283
+284</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 280</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 281</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_raise_plot_error'>raise_plot_error</span>
   <span class='comment'># NOTE: Error messages cannot be colored.
@@ -1695,13 +1697,13 @@
       <pre class="lines">
 
 
-207
 208
 209
-210</pre>
+210
+211</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 207</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/backends/unicode_plot.rb', line 208</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_scatter'>scatter</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_params'>params</span><span class='comma'>,</span> <span class='id identifier rubyid_fmt'>fmt</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>xyy</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
   <span class='id identifier rubyid_check_series_size'>check_series_size</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_fmt'>fmt</span><span class='rparen'>)</span>
@@ -1717,7 +1719,7 @@
 </div>
 
       <div id="footer">
-  Generated on Fri Dec 25 14:12:04 2026 by
+  Generated on Fri Dec 25 14:52:28 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.47 (ruby-4.0.10).
 </div>
