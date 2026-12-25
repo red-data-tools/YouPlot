@@ -125,4 +125,20 @@ class YouPlotProgressiveTest < Test::Unit::TestCase
     last_frame = command.options[:output].string.split("\e[0J").last.gsub(/\e\[[\d;]*[A-Za-z]/, '')
     assert_match(/│ a *\n.*│ b *$/, last_frame)
   end
+
+  test 'progressive fits the axes to the data of every frame' do
+    lines = %W[1,20,30\n 2,25,-10\n 8,90,45\n]
+    %i[lines scatter density].each do |name|
+      frame, plot = %i[main_progressive main].map do |method|
+        command = YouPlot::Command.new([])
+        command.command = name
+        command.params = YouPlot::Parameters.new
+        command.options = build_options(delimiter: ',', headers: false, transpose: false)
+
+        (method == :main ? [lines.join] : lines).each { |input| command.send(method, input) }
+        command.options[:output].string.split("\e[0J").last.gsub(/\e\[[\d;]*[A-Za-z]/, '')
+      end
+      assert_equal plot, frame
+    end
+  end
 end
