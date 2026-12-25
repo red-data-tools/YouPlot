@@ -1466,7 +1466,7 @@
   <span class='kw'>return</span> <span class='kw'>if</span> <span class='id identifier rubyid_points'>points</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
 
   <span class='comment'># The line renderer treats a single pair as the intercept and slope.
-</span>  <span class='id identifier rubyid_points'>points</span> <span class='op'>*=</span> <span class='int'>2</span> <span class='kw'>if</span> <span class='id identifier rubyid_for_line'>for_line</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_points'>points</span><span class='period'>.</span><span class='id identifier rubyid_size'>size</span> <span class='op'>==</span> <span class='int'>1</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_xs'>xs</span><span class='period'>.</span><span class='id identifier rubyid_size'>size</span> <span class='op'>&gt;</span> <span class='int'>1</span>
+</span>  <span class='id identifier rubyid_points'>points</span> <span class='op'>*=</span> <span class='int'>2</span> <span class='kw'>if</span> <span class='id identifier rubyid_for_line'>for_line</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_points'>points</span><span class='period'>.</span><span class='id identifier rubyid_size'>size</span> <span class='op'>==</span> <span class='int'>1</span>
   <span class='id identifier rubyid_points'>points</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_point'>point</span><span class='op'>|</span> <span class='id identifier rubyid_point'>point</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='symbol'>:to_f</span><span class='rparen'>)</span> <span class='rbrace'>}</span><span class='period'>.</span><span class='id identifier rubyid_transpose'>transpose</span>
 <span class='kw'>end</span></pre>
     </td>
@@ -1717,7 +1717,7 @@
 </div>
 
       <div id="footer">
-  Generated on Fri Dec 25 11:37:30 2026 by
+  Generated on Fri Dec 25 14:12:04 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.47 (ruby-4.0.10).
 </div>
