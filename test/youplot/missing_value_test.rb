@@ -65,6 +65,14 @@ class YouPlotMissingValueTest < Test::Unit::TestCase
     assert_equal 4, actual.count('█')
   end
 
+  %w[bar count].each do |command|
+    test "#{command} with only a header" do
+      assert_raise(YouPlot::Backends::UnicodePlot::NoDataError) do
+        plot(command, header: 'x,a')
+      end
+    end
+  end
+
   %w[hist box line lines].each do |command|
     test "#{command} without any values" do
       assert_raise(YouPlot::Backends::UnicodePlot::NoDataError) do

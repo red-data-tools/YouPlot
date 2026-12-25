@@ -46,6 +46,7 @@ module YouPlot
           series = YouPlot::Aggregation.count_values(series[0], reverse: reverse)
           params.title = headers[0] if headers
         end
+        raise_if_no_data(series[0])
         if series.size == 1
           # If there is only one series.use the line number for label.
           params.title ||= headers[0] if headers
