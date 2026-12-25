@@ -111,7 +111,7 @@ module YouPlot
         return if points.empty?
 
         # The line renderer treats a single pair as the intercept and slope.
-        points *= 2 if for_line && points.size == 1 && xs.size > 1
+        points *= 2 if for_line && points.size == 1
         points.map { |point| point.map(&:to_f) }.transpose
       end
 

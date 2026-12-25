@@ -59,6 +59,13 @@ class YouPlotMissingValueTest < Test::Unit::TestCase
                  plot('lines', '1,20,', '2,22,25', '3,21,')
   end
 
+  %w[line lines].each do |command|
+    test "#{command} with a single row" do
+      assert_equal plot(command, '3,5', '3,5', header: 'x,a'),
+                   plot(command, '3,5', header: 'x,a')
+    end
+  end
+
   test :density_with_a_single_value_in_one_series do
     actual = plot('density', '1,10,', '2,20,38', '3,30,')
     # Each of the four observations lands in its own cell at equal density.
