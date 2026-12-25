@@ -101,6 +101,11 @@ module YouPlot
         # no def_val for params
         @params[k] = cfg_val if cli_val.nil? && !cfg_val.nil?
       end
+
+      # UnicodePlot takes symbols here, but --closed and the config file give strings.
+      %i[border canvas closed color xscale].each do |k|
+        @params[k] = @params[k].to_sym if @params[k].is_a?(String)
+      end
     end
 
     def create_base_parser

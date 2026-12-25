@@ -64,6 +64,19 @@ class YouPlotParserTest < Test::Unit::TestCase
     end
   end
 
+  test :names_from_config_file_and_closed_option_become_symbols do
+    with_temp_config("border: corners\ncanvas: dot\ncolor: red\nxscale: log10\n") do |config_path|
+      parser = YouPlot::Parser.new
+      parser.parse_options(['hist', '--config', config_path, '--closed', 'right'])
+
+      assert_equal :corners, parser.params.border
+      assert_equal :dot, parser.params.canvas
+      assert_equal :red, parser.params.color
+      assert_equal :log10, parser.params.xscale
+      assert_equal :right, parser.params.closed
+    end
+  end
+
   test :configured_height_only_applies_to_plots_with_adjustable_height do
     with_temp_config("height: 12\nwidth: 60\n") do |path|
       %w[bar barplot count c hist histogram box boxplot].each do |command|
