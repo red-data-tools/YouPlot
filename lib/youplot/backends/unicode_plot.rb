@@ -173,10 +173,12 @@ module YouPlot
         end.compact
         raise_if_no_data(series)
 
-        params.xlim ||= series.flat_map { |x, _, _| x }.minmax # why need?
-        params.ylim ||= series.flat_map { |_, y, _| y }.minmax # why need?
+        # Fit the axes to all series, not only to the first one.
+        # Progressive mode reuses `params` for every frame, so the limits must not be stored there.
+        xlim = series.flat_map { |x, _, _| x }.minmax
+        ylim = series.flat_map { |_, y, _| y }.minmax
         x1, y1, name1 = series.shift
-        plot = ::UnicodePlot.public_send(method1, x1, y1, **{ name: name1 }.merge(params.to_hc))
+        plot = ::UnicodePlot.public_send(method1, x1, y1, **{ name: name1, xlim: xlim, ylim: ylim }.merge(params.to_hc))
         method2 = get_method2(method1)
         series.each do |xi, yi, name|
           ::UnicodePlot.public_send(method2, plot, xi, yi, name: name)
