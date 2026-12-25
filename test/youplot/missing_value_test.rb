@@ -15,10 +15,10 @@ class YouPlotMissingValueTest < Test::Unit::TestCase
     $stderr = @stderr
   end
 
-  def plot(command, *rows, header: 'x,a,b')
+  def plot(command, *rows, header: 'x,a,b', options: [])
     $stdin  = StringIO.new([header, *rows].join("\n"))
     $stderr = StringIO.new
-    YouPlot::Command.new([command, '-H', '-d,']).run
+    YouPlot::Command.new([command, '-H', '-d,', *options]).run
     $stderr.string
   end
 
@@ -70,6 +70,20 @@ class YouPlotMissingValueTest < Test::Unit::TestCase
     actual = plot('density', '1,10,', '2,20,38', '3,30,')
     # Each of the four observations lands in its own cell at equal density.
     assert_equal 4, actual.count('█')
+  end
+
+  test :bar_with_an_empty_first_transposed_series do
+    assert_raise_message('The given vectors must be of the same length') do
+      plot('bar', 'y,2,3', header: 'x', options: ['-T'])
+    end
+  end
+
+  %w[bar count].each do |command|
+    test "#{command} with only a header" do
+      assert_raise(YouPlot::Backends::UnicodePlot::NoDataError) do
+        plot(command, header: 'x,a')
+      end
+    end
   end
 
   %w[hist box line lines].each do |command|
