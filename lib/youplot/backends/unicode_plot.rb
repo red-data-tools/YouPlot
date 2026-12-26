@@ -63,7 +63,7 @@ module YouPlot
         # `uplot count`
         if count
           series = YouPlot::Aggregation.count_values(series[0], reverse: reverse)
-          params.title = headers[0] if headers
+          params.title ||= headers[0] if headers
         end
         raise_if_no_data(series.find { |column| !column.empty? })
         if series.size == 1

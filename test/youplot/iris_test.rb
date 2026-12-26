@@ -134,6 +134,11 @@ class YouPlotIRISTest < Test::Unit::TestCase
     assert_equal fixture('iris-count.txt'), @stderr_file.read
   end
 
+  test :count_with_a_title do
+    YouPlot::Command.new(['count', '-H', '-d,', '-t', 'IRIS-COUNT']).run
+    assert_equal 'IRIS-COUNT', @stderr_file.readline.strip
+  end
+
   # Output options.
 
   test :plot_output_stdout do
