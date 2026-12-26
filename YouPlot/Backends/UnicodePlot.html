@@ -690,7 +690,7 @@
   <span class='comment'># `uplot count`
 </span>  <span class='kw'>if</span> <span class='id identifier rubyid_count'>count</span>
     <span class='id identifier rubyid_series'>series</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="../../YouPlot.html" title="YouPlot (module)">YouPlot</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="../Aggregation.html" title="YouPlot::Aggregation (module)">Aggregation</a></span></span><span class='period'>.</span><span class='id identifier rubyid_count_values'><span class='object_link'><a href="../Aggregation.html#count_values-class_method" title="YouPlot::Aggregation.count_values (method)">count_values</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_series'>series</span><span class='lbracket'>[</span><span class='int'>0</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='label'>reverse:</span> <span class='id identifier rubyid_reverse'>reverse</span><span class='rparen'>)</span>
-    <span class='id identifier rubyid_params'>params</span><span class='period'>.</span><span class='id identifier rubyid_title'>title</span> <span class='op'>=</span> <span class='id identifier rubyid_headers'>headers</span><span class='lbracket'>[</span><span class='int'>0</span><span class='rbracket'>]</span> <span class='kw'>if</span> <span class='id identifier rubyid_headers'>headers</span>
+    <span class='id identifier rubyid_params'>params</span><span class='period'>.</span><span class='id identifier rubyid_title'>title</span> <span class='op'>||=</span> <span class='id identifier rubyid_headers'>headers</span><span class='lbracket'>[</span><span class='int'>0</span><span class='rbracket'>]</span> <span class='kw'>if</span> <span class='id identifier rubyid_headers'>headers</span>
   <span class='kw'>end</span>
   <span class='id identifier rubyid_raise_if_no_data'>raise_if_no_data</span><span class='lparen'>(</span><span class='id identifier rubyid_series'>series</span><span class='period'>.</span><span class='id identifier rubyid_find'>find</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_column'>column</span><span class='op'>|</span> <span class='op'>!</span><span class='id identifier rubyid_column'>column</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span> <span class='rbrace'>}</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_series'>series</span><span class='period'>.</span><span class='id identifier rubyid_size'>size</span> <span class='op'>==</span> <span class='int'>1</span>
@@ -1721,7 +1721,7 @@
 </div>
 
       <div id="footer">
-  Generated on Sat Dec 26 03:32:10 2026 by
+  Generated on Sat Dec 26 08:40:38 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.47 (ruby-4.1.0).
 </div>
