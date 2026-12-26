@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+jobs:
+  publish-gem:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read # Bundler reuses the tag that triggered this run.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ruby
+          bundler-cache: true
+      - name: Check tag against the gem version
+        run: |
+          ruby -r ./lib/youplot/version -e '
+            expected = "v#{YouPlot::VERSION}"
+            actual = ENV.fetch("GITHUB_REF_NAME")
+            abort "Tag #{actual} must match the gem version #{expected}" unless actual == expected
+          '
+      - run: bundle exec rake test
+      - uses: rubygems/release-gem@v1
+
+  github-release:
+    needs: publish-gem
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
