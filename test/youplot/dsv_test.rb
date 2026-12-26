@@ -127,5 +127,7 @@ class YouPlotDSVTest < Test::Unit::TestCase
                                              [3, 5, 6]], false, false))
 
     assert_equal([[], [], []], @m.get_series([[1, 2, 3]], true, false))
+
+    assert_equal([[2, 3]], @m.get_series([[1, 2, 3]], true, true))
   end
 end
