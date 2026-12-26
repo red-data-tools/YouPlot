@@ -38,8 +38,27 @@ module YouPlot
 
       module_function
 
+      def display_text(value)
+        return value unless value.is_a?(String)
+
+        if value.encoding == Encoding::BINARY
+          # Decode UTF-8 before checking for controls so multibyte characters stay intact.
+          value = value.dup.force_encoding(Encoding::UTF_8).scrub('.')
+        elsif value.encoding != Encoding::UTF_8
+          value = value.encode(Encoding::UTF_8, undef: :replace)
+        end
+
+        value.gsub(/[[:cntrl:]]/, '.')
+      end
+      private_class_method :display_text
+
+      def display_headers(data)
+        data.headers&.map { |header| display_text(header) }
+      end
+      private_class_method :display_headers
+
       def barplot(data, params, fmt = nil, count: false, reverse: false)
-        headers = data.headers
+        headers = display_headers(data)
         series = data.series
         # `uplot count`
         if count
@@ -65,7 +84,7 @@ module YouPlot
             y_col = 1
           end
           params.title ||= headers[y_col] if headers
-          labels = series[x_col]
+          labels = series[x_col].map { |label| display_text(label) }
           raw_values = series[y_col]
           values = if count
                      series[y_col].map(&:to_i)
@@ -89,9 +108,9 @@ module YouPlot
       end
 
       def histogram(data, params)
-        headers = data.headers
+        headers = display_headers(data)
         series = data.series
-        params.title ||= data.headers[0] if headers
+        params.title ||= headers[0] if headers
         values = present_values(series[0])
         raise_if_no_data(values)
         ::UnicodePlot.histogram(values, **params.to_hc)
@@ -121,7 +140,7 @@ module YouPlot
       end
 
       def line(data, params, fmt = nil)
-        headers = data.headers
+        headers = display_headers(data)
         series = data.series
         if series.size == 1
           # If there is only one series, it is assumed to be sequential data.
@@ -156,12 +175,13 @@ module YouPlot
 
       def plot_xyy(data, method1, params)
         x, *ys = data.series
-        params.xlabel ||= data.headers[0] if data.headers
-        plot_pairs(ys.map { |y| [x, y] }, data.headers&.drop(1), method1, params)
+        headers = display_headers(data)
+        params.xlabel ||= headers[0] if headers
+        plot_pairs(ys.map { |y| [x, y] }, headers&.drop(1), method1, params)
       end
 
       def plot_xyxy(data, method1, params)
-        names = data.headers&.each_slice(2)&.map(&:first)
+        names = display_headers(data)&.each_slice(2)&.map(&:first)
         plot_pairs(data.series.each_slice(2), names, method1, params)
       end
 
@@ -216,7 +236,7 @@ module YouPlot
       end
 
       def boxplot(data, params)
-        headers = data.headers
+        headers = display_headers(data)
         series = data.series
         headers ||= (1..series.size).map(&:to_s)
         series = series.map { |s| present_values(s) }
@@ -259,8 +279,8 @@ module YouPlot
           YouPlot: There is only one series of input data. Please check the delimiter.
 
           Headers: \e[35m#{data.headers.inspect}\e[0m
-          The first item is: \e[35m\"#{series[0][0]}\"\e[0m
-          The last item is : \e[35m\"#{series[0][-1]}\"\e[0m
+          The first item is: \e[35m\"#{display_text(series[0][0])}\"\e[0m
+          The last item is : \e[35m\"#{display_text(series[0][-1])}\"\e[0m
         EOS
         raise_plot_error
       end
