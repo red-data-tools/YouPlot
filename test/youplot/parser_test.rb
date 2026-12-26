@@ -3,6 +3,7 @@
 require 'tempfile'
 require 'tmpdir'
 require 'stringio'
+require 'yaml'
 require_relative '../test_helper'
 
 class YouPlotParserTest < Test::Unit::TestCase
@@ -74,6 +75,40 @@ class YouPlotParserTest < Test::Unit::TestCase
       assert_equal :red, parser.params.color
       assert_equal :log10, parser.params.xscale
       assert_equal :right, parser.params.closed
+    end
+  end
+
+  test :config_file_accepts_utf8_bom do
+    with_temp_config("\uFEFFtitle: Café\n") do |config_path|
+      parser = YouPlot::Parser.new
+      parser.parse_options(['line', '--config', config_path])
+
+      assert_equal 'Café', parser.params.title
+    end
+  end
+
+  test :config_file_rejects_ruby_symbols do
+    with_temp_config("color: :red\n") do |config_path|
+      ENV['MYYOUPLOTRC'] = config_path
+
+      assert_raise(Psych::DisallowedClass) { YouPlot::Parser.new.show_config_info }
+    end
+  end
+
+  test :config_file_rejects_yaml_aliases do
+    with_temp_config("title: &label Example\nxlabel: *label\n") do |config_path|
+      ENV['MYYOUPLOTRC'] = config_path
+
+      assert_raise_kind_of(Psych::BadAlias) { YouPlot::Parser.new.show_config_info }
+    end
+  end
+
+  test :config_file_syntax_error_identifies_the_file do
+    with_temp_config("title: [\n") do |config_path|
+      ENV['MYYOUPLOTRC'] = config_path
+
+      error = assert_raise(Psych::SyntaxError) { YouPlot::Parser.new.show_config_info }
+      assert_equal config_path, error.file
     end
   end
 

@@ -53,7 +53,15 @@ module YouPlot
 
     def read_config_file
       require 'yaml'
-      @config = YAML.load_file(config_file)
+      @config =
+        if YAML.respond_to?(:safe_load_file)
+          YAML.safe_load_file(config_file)
+        else
+          # Older Psych versions take the filename as a positional argument.
+          File.open(config_file, 'r:bom|utf-8') do |file|
+            YAML.safe_load(file, [], [], false, config_file)
+          end
+        end
     end
 
     def height_from_data?
