@@ -1266,14 +1266,6 @@
       <pre class="lines">
 
 
-111
-112
-113
-114
-115
-116
-117
-118
 119
 120
 121
@@ -1349,10 +1341,18 @@
 191
 192
 193
-194</pre>
+194
+195
+196
+197
+198
+199
+200
+201
+202</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 111</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 119</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_create_base_parser'>create_base_parser</span>
   <span class='const'>OptionParser</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_parser'>parser</span><span class='op'>|</span>
@@ -1458,14 +1458,6 @@
       <pre class="lines">
 
 
-196
-197
-198
-199
-200
-201
-202
-203
 204
 205
 206
@@ -1496,10 +1488,18 @@
 231
 232
 233
-234</pre>
+234
+235
+236
+237
+238
+239
+240
+241
+242</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 196</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 204</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_create_main_parser'>create_main_parser</span>
   <span class='ivar'>@main_parser</span> <span class='op'>=</span> <span class='id identifier rubyid_create_base_parser'>create_base_parser</span>
@@ -1560,14 +1560,6 @@
       <pre class="lines">
 
 
-325
-326
-327
-328
-329
-330
-331
-332
 333
 334
 335
@@ -1652,10 +1644,18 @@
 414
 415
 416
-417</pre>
+417
+418
+419
+420
+421
+422
+423
+424
+425</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 325</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 333</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_create_sub_parser'>create_sub_parser</span>
   <span class='ivar'>@sub_parser</span> <span class='op'>=</span> <span class='id identifier rubyid_create_base_parser'>create_base_parser</span>
@@ -1770,17 +1770,17 @@
       <pre class="lines">
 
 
-262
-263
-264
-265
-266
-267
-268
-269</pre>
+270
+271
+272
+273
+274
+275
+276
+277</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 262</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 270</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_ensure_config_loaded'>ensure_config_loaded</span>
   <span class='id identifier rubyid_apply_config_file'>apply_config_file</span> <span class='kw'>unless</span> <span class='id identifier rubyid_config'>config</span>
@@ -1878,12 +1878,12 @@
       <pre class="lines">
 
 
-59
-60
-61</pre>
+67
+68
+69</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 59</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 67</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_height_from_data?'>height_from_data?</span>
   <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>bar</span><span class='words_sep'> </span><span class='tstring_content'>barplot</span><span class='words_sep'> </span><span class='tstring_content'>count</span><span class='words_sep'> </span><span class='tstring_content'>c</span><span class='words_sep'> </span><span class='tstring_content'>hist</span><span class='words_sep'> </span><span class='tstring_content'>histogram</span><span class='words_sep'> </span><span class='tstring_content'>box</span><span class='words_sep'> </span><span class='tstring_content'>boxplot</span><span class='tstring_end'>]</span></span><span class='period'>.</span><span class='id identifier rubyid_include?'>include?</span><span class='lparen'>(</span><span class='id identifier rubyid_command'>command</span><span class='rparen'>)</span>
@@ -1908,14 +1908,6 @@
       <pre class="lines">
 
 
-419
-420
-421
-422
-423
-424
-425
-426
 427
 428
 429
@@ -1945,10 +1937,18 @@
 453
 454
 455
-456</pre>
+456
+457
+458
+459
+460
+461
+462
+463
+464</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 419</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 427</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_parse_options'>parse_options</span><span class='lparen'>(</span><span class='id identifier rubyid_argv'>argv</span> <span class='op'>=</span> <span class='const'>ARGV</span><span class='rparen'>)</span>
   <span class='comment'># keep original ARGV intact.
@@ -2011,14 +2011,30 @@
 54
 55
 56
-57</pre>
+57
+58
+59
+60
+61
+62
+63
+64
+65</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 54</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_read_config_file'>read_config_file</span>
   <span class='id identifier rubyid_require'>require</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>yaml</span><span class='tstring_end'>&#39;</span></span>
-  <span class='ivar'>@config</span> <span class='op'>=</span> <span class='const'>YAML</span><span class='period'>.</span><span class='id identifier rubyid_load_file'>load_file</span><span class='lparen'>(</span><span class='id identifier rubyid_config_file'>config_file</span><span class='rparen'>)</span>
+  <span class='ivar'>@config</span> <span class='op'>=</span>
+    <span class='kw'>if</span> <span class='const'>YAML</span><span class='period'>.</span><span class='id identifier rubyid_respond_to?'>respond_to?</span><span class='lparen'>(</span><span class='symbol'>:safe_load_file</span><span class='rparen'>)</span>
+      <span class='const'>YAML</span><span class='period'>.</span><span class='id identifier rubyid_safe_load_file'>safe_load_file</span><span class='lparen'>(</span><span class='id identifier rubyid_config_file'>config_file</span><span class='rparen'>)</span>
+    <span class='kw'>else</span>
+      <span class='comment'># Older Psych versions take the filename as a positional argument.
+</span>      <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_open'>open</span><span class='lparen'>(</span><span class='id identifier rubyid_config_file'>config_file</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>r:bom|utf-8</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_file'>file</span><span class='op'>|</span>
+        <span class='const'>YAML</span><span class='period'>.</span><span class='id identifier rubyid_safe_load'>safe_load</span><span class='lparen'>(</span><span class='id identifier rubyid_file'>file</span><span class='comma'>,</span> <span class='lbracket'>[</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='lbracket'>[</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='kw'>false</span><span class='comma'>,</span> <span class='id identifier rubyid_config_file'>config_file</span><span class='rparen'>)</span>
+      <span class='kw'>end</span>
+    <span class='kw'>end</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -2054,14 +2070,6 @@
       <pre class="lines">
 
 
-67
-68
-69
-70
-71
-72
-73
-74
 75
 76
 77
@@ -2096,10 +2104,18 @@
 106
 107
 108
-109</pre>
+109
+110
+111
+112
+113
+114
+115
+116
+117</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 67</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 75</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_resolve_options'>resolve_options</span>
   <span class='comment'># Validate config keys up front.
@@ -2164,14 +2180,6 @@
       <pre class="lines">
 
 
-242
-243
-244
-245
-246
-247
-248
-249
 250
 251
 252
@@ -2182,10 +2190,18 @@
 257
 258
 259
-260</pre>
+260
+261
+262
+263
+264
+265
+266
+267
+268</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 242</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 250</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_show_config_info'>show_config_info</span>
   <span class='id identifier rubyid_ensure_config_loaded'>ensure_config_loaded</span>
@@ -2226,14 +2242,14 @@
       <pre class="lines">
 
 
-236
-237
-238
-239
-240</pre>
+244
+245
+246
+247
+248</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 236</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 244</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_show_main_help'>show_main_help</span><span class='lparen'>(</span><span class='id identifier rubyid_out'>out</span> <span class='op'>=</span> <span class='gvar'>$stdout</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_out'>out</span><span class='period'>.</span><span class='id identifier rubyid_puts'>puts</span> <span class='id identifier rubyid_main_parser'>main_parser</span><span class='period'>.</span><span class='id identifier rubyid_banner'>banner</span>
@@ -2260,15 +2276,15 @@
       <pre class="lines">
 
 
-284
-285
-286
-287
-288
-289</pre>
+292
+293
+294
+295
+296
+297</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 284</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 292</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_sub_parser_add_canvas'>sub_parser_add_canvas</span>
   <span class='id identifier rubyid_canvas_types'>canvas_types</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="../UnicodePlot.html" title="UnicodePlot (module)">UnicodePlot</a></span></span><span class='op'>::</span><span class='const'>Canvas</span><span class='op'>::</span><span class='const'>CANVAS_CLASS_MAP</span><span class='period'>.</span><span class='id identifier rubyid_keys'>keys</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>, </span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
@@ -2296,16 +2312,16 @@
       <pre class="lines">
 
 
-309
-310
-311
-312
-313
-314
-315</pre>
+317
+318
+319
+320
+321
+322
+323</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 309</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 317</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_sub_parser_add_fmt_xyxy'>sub_parser_add_fmt_xyxy</span>
   <span class='id identifier rubyid_sub_parser'>sub_parser</span><span class='period'>.</span><span class='id identifier rubyid_on_head'>on_head</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>--fmt STR</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='const'>String</span><span class='comma'>,</span>
@@ -2334,16 +2350,16 @@
       <pre class="lines">
 
 
-317
-318
-319
-320
-321
-322
-323</pre>
+325
+326
+327
+328
+329
+330
+331</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 317</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 325</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_sub_parser_add_fmt_yx'>sub_parser_add_fmt_yx</span>
   <span class='id identifier rubyid_sub_parser'>sub_parser</span><span class='period'>.</span><span class='id identifier rubyid_on_head'>on_head</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>--fmt STR</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='const'>String</span><span class='comma'>,</span>
@@ -2372,14 +2388,14 @@
       <pre class="lines">
 
 
-303
-304
-305
-306
-307</pre>
+311
+312
+313
+314
+315</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 303</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 311</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_sub_parser_add_grid'>sub_parser_add_grid</span>
   <span class='id identifier rubyid_sub_parser'>sub_parser</span><span class='period'>.</span><span class='id identifier rubyid_on_head'>on_head</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>--[no-]grid</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='const'>TrueClass</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>draws grid-lines at the origin</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_v'>v</span><span class='op'>|</span>
@@ -2406,14 +2422,14 @@
       <pre class="lines">
 
 
-271
-272
-273
-274
-275</pre>
+279
+280
+281
+282
+283</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 271</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 279</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_sub_parser_add_symbol'>sub_parser_add_symbol</span>
   <span class='id identifier rubyid_sub_parser'>sub_parser</span><span class='period'>.</span><span class='id identifier rubyid_on_head'>on_head</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>--symbol STR</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='const'>String</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>character to be used to plot the bars</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_v'>v</span><span class='op'>|</span>
@@ -2440,14 +2456,14 @@
       <pre class="lines">
 
 
-291
-292
-293
-294
-295</pre>
+299
+300
+301
+302
+303</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 291</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 299</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_sub_parser_add_xlim'>sub_parser_add_xlim</span>
   <span class='id identifier rubyid_sub_parser'>sub_parser</span><span class='period'>.</span><span class='id identifier rubyid_on_head'>on_head</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>--xlim FLOAT,FLOAT</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='const'>Array</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>plotting range for the x coordinate</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_v'>v</span><span class='op'>|</span>
@@ -2474,15 +2490,15 @@
       <pre class="lines">
 
 
-277
-278
-279
-280
-281
-282</pre>
+285
+286
+287
+288
+289
+290</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 277</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 285</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_sub_parser_add_xscale'>sub_parser_add_xscale</span>
   <span class='id identifier rubyid_xscale_options'>xscale_options</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="../UnicodePlot.html" title="UnicodePlot (module)">UnicodePlot</a></span></span><span class='op'>::</span><span class='const'>ValueTransformer</span><span class='op'>::</span><span class='const'>PREDEFINED_TRANSFORM_FUNCTIONS</span><span class='period'>.</span><span class='id identifier rubyid_keys'>keys</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>, </span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
@@ -2510,14 +2526,14 @@
       <pre class="lines">
 
 
-297
-298
-299
-300
-301</pre>
+305
+306
+307
+308
+309</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 297</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 305</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_sub_parser_add_ylim'>sub_parser_add_ylim</span>
   <span class='id identifier rubyid_sub_parser'>sub_parser</span><span class='period'>.</span><span class='id identifier rubyid_on_head'>on_head</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>--ylim FLOAT,FLOAT</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='const'>Array</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>plotting range for the y coordinate</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_v'>v</span><span class='op'>|</span>
@@ -2534,9 +2550,9 @@
 </div>
 
       <div id="footer">
-  Generated on Fri Dec 25 16:29:34 2026 by
+  Generated on Sat Dec 26 03:00:36 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.47 (ruby-4.0.10).
+  0.9.47 (ruby-4.1.0).
 </div>
 
     </div>
