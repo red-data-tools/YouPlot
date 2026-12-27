@@ -22,6 +22,7 @@ module YouPlot
       @params  = nil
       @options = nil
       @backend = YouPlot::Backends::UnicodePlot
+      @written = []
     end
 
     def run_as_executable
@@ -57,7 +58,7 @@ module YouPlot
             next
           end
           main(input)
-        end until input
+        end until input && ARGV.empty?
       end
     end
 
@@ -259,6 +260,8 @@ module YouPlot
     end
 
     def create_plot
+      params = self.params.dup
+
       case command
       when :bar, :barplot
         @backend.barplot(data, params, options[:fmt])
@@ -283,6 +286,13 @@ module YouPlot
       end
     end
 
+    def file_mode(path)
+      return 'a' if @written.include?(path)
+
+      @written << path
+      'w'
+    end
+
     def output_data(input)
       # Pass the input to subsequent pipelines
       out = options[:pass]
@@ -298,7 +308,7 @@ module YouPlot
         out.flush         # flush buffered writes before immediate read
         out.rewind        # move pointer back to the beginning for out.read
       when String
-        File.open(out, 'w') do |f|
+        File.open(out, file_mode(out)) do |f|
           f.print(input)
         end
       else
@@ -320,7 +330,7 @@ module YouPlot
         out.flush         # flush buffered writes before immediate read
         out.rewind        # move pointer back to the beginning for out.read
       when String
-        File.open(out, 'w') do |f|
+        File.open(out, file_mode(out)) do |f|
           plot.render(f)
         end
       else
