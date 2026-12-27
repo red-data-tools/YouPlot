@@ -6,7 +6,7 @@
 <title>
   Module: YouPlot::DSV
   
-    &mdash; Documentation by YARD 0.9.47
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
@@ -380,12 +380,12 @@ Extract header and series.</p>
     <span class='kw'>return</span> <span class='id identifier rubyid_transpose2'>transpose2</span><span class='lparen'>(</span><span class='id identifier rubyid_arr'>arr</span><span class='rparen'>)</span>
   <span class='kw'>end</span>
 
+  <span class='comment'># header(+) transpose(+)
+</span>  <span class='kw'>return</span> <span class='id identifier rubyid_arr'>arr</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_row'>row</span><span class='op'>|</span> <span class='id identifier rubyid_row'>row</span><span class='lbracket'>[</span><span class='int'>1</span><span class='op'>..</span><span class='op'>-</span><span class='int'>1</span><span class='rbracket'>]</span> <span class='rbrace'>}</span> <span class='kw'>if</span> <span class='id identifier rubyid_transpose'>transpose</span>
+
   <span class='comment'># header(+) but no element in the series.
 </span>  <span class='comment'># TODO: should raise error?
 </span>  <span class='kw'>return</span> <span class='const'>Array</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='id identifier rubyid_arr'>arr</span><span class='lbracket'>[</span><span class='int'>0</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_size'>size</span><span class='comma'>,</span> <span class='lbracket'>[</span><span class='rbracket'>]</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_arr'>arr</span><span class='period'>.</span><span class='id identifier rubyid_size'>size</span> <span class='op'>==</span> <span class='int'>1</span>
-
-  <span class='comment'># header(+) transpose(+)
-</span>  <span class='kw'>return</span> <span class='id identifier rubyid_arr'>arr</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_row'>row</span><span class='op'>|</span> <span class='id identifier rubyid_row'>row</span><span class='lbracket'>[</span><span class='int'>1</span><span class='op'>..</span><span class='op'>-</span><span class='int'>1</span><span class='rbracket'>]</span> <span class='rbrace'>}</span> <span class='kw'>if</span> <span class='id identifier rubyid_transpose'>transpose</span>
 
   <span class='comment'># header(+) transpose(-)
 </span>  <span class='id identifier rubyid_transpose2'>transpose2</span><span class='lparen'>(</span><span class='id identifier rubyid_arr'>arr</span><span class='lbracket'>[</span><span class='int'>1</span><span class='op'>..</span><span class='op'>-</span><span class='int'>1</span><span class='rbracket'>]</span><span class='rparen'>)</span>
@@ -564,9 +564,9 @@ Extract header and series.</p>
 </div>
 
       <div id="footer">
-  Generated on Sat Dec 26 11:36:26 2026 by
+  Generated on Sun Dec 27 00:46:34 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.47 (ruby-4.1.0).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>
