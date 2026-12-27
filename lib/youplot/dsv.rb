@@ -81,12 +81,12 @@ module YouPlot
         return transpose2(arr)
       end
 
+      # header(+) transpose(+)
+      return arr.map { |row| row[1..-1] } if transpose
+
       # header(+) but no element in the series.
       # TODO: should raise error?
       return Array.new(arr[0].size, []) if arr.size == 1
-
-      # header(+) transpose(+)
-      return arr.map { |row| row[1..-1] } if transpose
 
       # header(+) transpose(-)
       transpose2(arr[1..-1])
