@@ -185,6 +185,12 @@ class YouPlotSimpleTest < Test::Unit::TestCase
     assert_equal fixture('simple.tsv'), @stdout_file.read
   end
 
+  test :progressive_pass_keeps_every_row_in_a_tempfile do
+    @stdout_file.write('old')
+    YouPlot::Command.new(['line', '--progress', '-O']).run
+    assert_equal fixture('simple.tsv'), @stdout_file.read
+  end
+
   test :data_output_hyphen_stdout do
     Dir.mktmpdir do |dir|
       Dir.chdir(dir) do

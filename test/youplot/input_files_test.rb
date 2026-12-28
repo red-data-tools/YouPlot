@@ -64,4 +64,36 @@ class YouPlotInputFilesTest < Test::Unit::TestCase
     assert_equal "YouPlot: No input data.\n", uplot('bar', empty, success: false)
     assert_equal "YouPlot: No input data.\n", uplot('bar', success: false)
   end
+
+  test :output_files_keep_every_input do
+    plots = write('plots.txt', 'old')
+    data  = write('data.tsv', 'old')
+    uplot('bar', '-H', '-o', plots, '-O', data, @a, @b)
+
+    assert_equal uplot('bar', '-H', @a, @b), File.read(plots, encoding: 'UTF-8')
+    assert_equal File.read(@a) + File.read(@b), File.read(data)
+  end
+
+  test :two_paths_to_the_same_file_share_one_output_stream do
+    out = File.join(@dir, 'both.txt')
+    uplot('bar', '-H', '-O', out, '-o', File.join(@dir, '.', 'both.txt'), @a, @b)
+
+    expected = [@a, @b].map { |path| File.read(path) + uplot('bar', '-H', path) }.join
+    assert_equal expected, File.read(out, encoding: 'UTF-8')
+  end
+
+  test :progressive_mode_passes_every_row_to_a_file do
+    data = write('data.tsv', 'old')
+    uplot('line', '-H', '--progress', '-O', data, @a)
+
+    assert_equal File.read(@a), File.read(data)
+  end
+
+  test :progressive_mode_rejects_plot_files_before_opening_them do
+    plots = write('plots.txt', 'old')
+    error = uplot('line', '--progress', '-o', plots, @a, success: false)
+
+    assert_include error, 'In progressive mode, output to a file is not possible.'
+    assert_equal 'old', File.read(plots)
+  end
 end
