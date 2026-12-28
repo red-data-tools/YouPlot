@@ -115,6 +115,18 @@ class YouPlotProgressiveTest < Test::Unit::TestCase
     end
   end
 
+  test 'progressive updates the y-axis label when a second transposed row arrives' do
+    command = YouPlot::Command.new([])
+    command.command = :line
+    command.params = YouPlot::Parameters.new
+    command.options = build_options(headers: true, transpose: true)
+
+    command.send(:main_progressive, "day\t1\t2\n")
+    command.send(:main_progressive, "temperature\t20\t25\n")
+    last_frame = command.options[:output].string.split("\e[0J").last
+    assert_include last_frame, 'temperature'
+  end
+
   test 'progressive keeps the names when the first series starts later' do
     command = YouPlot::Command.new([])
     command.command = :lines

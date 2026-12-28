@@ -195,7 +195,6 @@ module YouPlot
         raise_if_no_data(series)
 
         # Fit the axes to all series, not only to the first one.
-        # Progressive mode reuses `params` for every frame, so the limits must not be stored there.
         xlim = series.flat_map { |x, _, _| x }.minmax
         ylim = series.flat_map { |_, y, _| y }.minmax
         x1, y1, name1 = series.shift
