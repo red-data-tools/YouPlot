@@ -625,12 +625,16 @@
 47
 48
 49
-50</pre>
+50
+51
+52
+53</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/youplot/command.rb', line 32</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_run'>run</span>
+  <span class='ivar'>@output_streams</span> <span class='op'>=</span> <span class='lbrace'>{</span><span class='rbrace'>}</span>
   <span class='id identifier rubyid_parser'>parser</span><span class='period'>.</span><span class='id identifier rubyid_parse_options'>parse_options</span><span class='lparen'>(</span><span class='ivar'>@argv</span><span class='rparen'>)</span>
   <span class='ivar'>@command</span> <span class='op'>||=</span> <span class='id identifier rubyid_parser'>parser</span><span class='period'>.</span><span class='id identifier rubyid_command'>command</span>
   <span class='ivar'>@options</span> <span class='op'>||=</span> <span class='id identifier rubyid_parser'>parser</span><span class='period'>.</span><span class='id identifier rubyid_options'>options</span>
@@ -648,6 +652,8 @@
   <span class='kw'>else</span>
     <span class='id identifier rubyid_run_normal'>run_normal</span>
   <span class='kw'>end</span>
+<span class='kw'>ensure</span>
+  <span class='id identifier rubyid_finish_outputs'>finish_outputs</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -691,7 +697,7 @@
 </div>
 
       <div id="footer">
-  Generated on Mon Dec 28 05:57:00 2026 by
+  Generated on Mon Dec 28 06:17:17 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>
