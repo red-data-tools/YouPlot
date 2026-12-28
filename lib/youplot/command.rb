@@ -42,26 +42,36 @@ module YouPlot
         return
       end
 
-      # progressive mode
       if options[:progressive]
         run_progressive
-
-      # normal mode
       else
-        # Sometimes the input file does not end with a newline code.
-        begin
-          begin
-            input = Kernel.gets(nil)
-          rescue Errno::ENOENT => e
-            warn e.message
-            next
-          end
-          main(input)
-        end until input
+        run_normal
       end
     end
 
     private
+
+    def run_normal
+      plotted = false
+      while (input = read_input)
+        main(input)
+        plotted = true
+        # Reading stdin again would require a second Ctrl-D on a terminal.
+        break if ARGV.empty?
+      end
+      return if plotted
+
+      message = 'YouPlot: No input data.'
+      abort message if YouPlot.run_as_executable?
+      raise ArgumentError, message
+    end
+
+    def read_input
+      Kernel.gets(nil)
+    rescue Errno::ENOENT => e
+      warn e.message
+      retry
+    end
 
     def run_progressive
       out = progressive_output
