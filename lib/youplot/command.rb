@@ -30,6 +30,7 @@ module YouPlot
     end
 
     def run
+      @output_streams = {}
       parser.parse_options(@argv)
       @command ||= parser.command
       @options ||= parser.options
@@ -47,6 +48,8 @@ module YouPlot
       else
         run_normal
       end
+    ensure
+      finish_outputs
     end
 
     private
@@ -295,49 +298,52 @@ module YouPlot
       end
     end
 
-    def output_data(input)
-      # Pass the input to subsequent pipelines
-      out = options[:pass]
-      # Handle Tempfile first to keep tests and behavior consistent.
-      # Ruby 2.7 Tempfile is Delegator-based and does not match IO/File checks.
-      # Then handle path strings and IO-like objects.
-      case out
-      when Tempfile
-        # Keep file descriptor state consistent with the Tempfile object.
-        out.truncate(0)   # clear existing content
-        out.rewind        # move pointer to the beginning
-        out.print(input)  # write new content
-        out.flush         # flush buffered writes before immediate read
-        out.rewind        # move pointer back to the beginning for out.read
+    # Open on first write so a failed or empty input cannot truncate an unused file.
+    def output_stream(destination)
+      case destination
       when String
-        File.open(out, 'w') do |f|
-          f.print(input)
+        @output_streams[destination] ||= open_output_file(destination)
+      when Tempfile
+        @output_streams[destination] ||= destination.tap do |file|
+          file.truncate(0)
+          file.rewind
         end
       else
-        out.print(input) if out.respond_to?(:print)
+        destination
       end
     end
 
-    def output_plot(plot)
-      out = options[:output]
-      # Handle Tempfile first to keep tests and behavior consistent.
-      # Ruby 2.7 Tempfile is Delegator-based and does not match IO/File checks.
-      # Then handle path strings and IO-like objects.
-      case out
-      when Tempfile
-        # Keep file descriptor state consistent with the Tempfile object.
-        out.truncate(0)   # clear existing content
-        out.rewind        # move pointer to the beginning
-        plot.render(out)  # write new content
-        out.flush         # flush buffered writes before immediate read
-        out.rewind        # move pointer back to the beginning for out.read
-      when String
-        File.open(out, 'w') do |f|
-          plot.render(f)
-        end
-      else
-        plot.render(out) if out.respond_to?(:write)
+    def open_output_file(path)
+      # -o and -O may name the same file through different paths.
+      @output_streams.each_value do |stream|
+        return stream if File.identical?(stream, path)
       end
+      File.open(path, 'w')
+    end
+
+    def finish_outputs
+      error = nil
+      @output_streams.values.uniq.each do |stream|
+        # Callers own their Tempfiles and expect to read them after run.
+        stream.is_a?(Tempfile) ? stream.rewind : stream.close
+      rescue IOError, SystemCallError => e
+        # Finish the other output even if flushing this one failed.
+        error ||= e
+      end
+      raise error if error
+    end
+
+    def output_data(input)
+      out = output_stream(options[:pass])
+      return unless out.respond_to?(:print)
+
+      out.print(input)
+      out.flush if options[:progressive] && out.respond_to?(:flush)
+    end
+
+    def output_plot(plot)
+      out = output_stream(options[:output])
+      plot.render(out) if out.respond_to?(:write)
     end
 
     def output_plot_progressive(plot)
