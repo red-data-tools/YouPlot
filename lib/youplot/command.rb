@@ -259,6 +259,8 @@ module YouPlot
     end
 
     def create_plot
+      params = self.params.dup
+
       case command
       when :bar, :barplot
         @backend.barplot(data, params, options[:fmt])
