@@ -62,6 +62,7 @@ module YouPlot
         series = data.series
         # `uplot count`
         if count
+          raise_if_no_data(series[0])
           series = YouPlot::Aggregation.count_values(series[0], reverse: reverse)
           params.title ||= headers[0] if headers
         end
@@ -111,6 +112,7 @@ module YouPlot
         headers = display_headers(data)
         series = data.series
         params.title ||= headers[0] if headers
+        raise_if_no_data(series[0])
         values = present_values(series[0])
         raise_if_no_data(values)
         ::UnicodePlot.histogram(values, **params.to_hc)
@@ -142,6 +144,7 @@ module YouPlot
       def line(data, params, fmt = nil)
         headers = display_headers(data)
         series = data.series
+        raise_if_no_data(series)
         if series.size == 1
           # If there is only one series, it is assumed to be sequential data.
           params.ylabel ||= headers[0] if headers

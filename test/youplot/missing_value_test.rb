@@ -93,4 +93,16 @@ class YouPlotMissingValueTest < Test::Unit::TestCase
       end
     end
   end
+
+  %w[bar count hist box line lines scatter density].each do |command|
+    test "#{command} with only blank lines" do
+      [[], ['-T'], ['-H'], ['-H', '-T']].each do |options|
+        $stdin  = StringIO.new("\n\n")
+        $stderr = StringIO.new
+        assert_raise(YouPlot::Backends::UnicodePlot::NoDataError, "#{command} #{options.join(' ')}") do
+          YouPlot::Command.new([command, *options]).run
+        end
+      end
+    end
+  end
 end
