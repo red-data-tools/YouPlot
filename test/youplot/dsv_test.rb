@@ -25,6 +25,16 @@ class YouPlotDSVTest < Test::Unit::TestCase
                   [n, n, 6]], @m.transpose2([[1],
                                              [2, 4],
                                              [3, 5, 6]]))
+    assert_equal([], @m.transpose2([]))
+  end
+
+  test :parse_blank_input do
+    ['', "\n\n", "\r\n\r\n", ",\n"].each do |input|
+      assert_equal([], @m.parse(input, ',', false, false).series)
+      assert_equal([], @m.parse(input, ',', true, false).series)
+      assert_equal([], @m.parse(input, ',', false, true).series)
+      assert_equal([], @m.parse(input, ',', true, true).series)
+    end
   end
 
   test :get_headers do

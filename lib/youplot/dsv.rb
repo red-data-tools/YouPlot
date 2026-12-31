@@ -29,6 +29,8 @@ module YouPlot
     # Transpose different sized ruby arrays
     # https://stackoverflow.com/q/26016632
     def transpose2(arr)
+      return [] if arr.empty?
+
       Array.new(arr.map(&:length).max) { |i| arr.map { |e| e[i] } }
     end
 
