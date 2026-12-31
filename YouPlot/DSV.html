@@ -268,16 +268,16 @@ Extract header and series.</p>
       <pre class="lines">
 
 
-35
-36
 37
 38
 39
 40
-41</pre>
+41
+42
+43</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/dsv.rb', line 35</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/dsv.rb', line 37</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_build_data'>build_data</span><span class='lparen'>(</span><span class='id identifier rubyid_headers'>headers</span><span class='comma'>,</span> <span class='id identifier rubyid_series'>series</span><span class='rparen'>)</span>
   <span class='comment'># Return if No header
@@ -306,8 +306,6 @@ Extract header and series.</p>
       <pre class="lines">
 
 
-65
-66
 67
 68
 69
@@ -315,10 +313,12 @@ Extract header and series.</p>
 71
 72
 73
-74</pre>
+74
+75
+76</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/dsv.rb', line 65</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/dsv.rb', line 67</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_get_headers'>get_headers</span><span class='lparen'>(</span><span class='id identifier rubyid_arr'>arr</span><span class='comma'>,</span> <span class='id identifier rubyid_headers'>headers</span><span class='comma'>,</span> <span class='id identifier rubyid_transpose'>transpose</span><span class='rparen'>)</span>
   <span class='comment'># header(-)
@@ -350,8 +350,6 @@ Extract header and series.</p>
       <pre class="lines">
 
 
-76
-77
 78
 79
 80
@@ -367,10 +365,12 @@ Extract header and series.</p>
 90
 91
 92
-93</pre>
+93
+94
+95</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/dsv.rb', line 76</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/dsv.rb', line 78</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_get_series'>get_series</span><span class='lparen'>(</span><span class='id identifier rubyid_arr'>arr</span><span class='comma'>,</span> <span class='id identifier rubyid_headers'>headers</span><span class='comma'>,</span> <span class='id identifier rubyid_transpose'>transpose</span><span class='rparen'>)</span>
   <span class='comment'># header(-)
@@ -480,12 +480,16 @@ Extract header and series.</p>
 
 31
 32
-33</pre>
+33
+34
+35</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/youplot/dsv.rb', line 31</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_transpose2'>transpose2</span><span class='lparen'>(</span><span class='id identifier rubyid_arr'>arr</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='lbracket'>[</span><span class='rbracket'>]</span> <span class='kw'>if</span> <span class='id identifier rubyid_arr'>arr</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
+
   <span class='const'>Array</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='id identifier rubyid_arr'>arr</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='symbol'>:length</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_max'>max</span><span class='rparen'>)</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_i'>i</span><span class='op'>|</span> <span class='id identifier rubyid_arr'>arr</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_e'>e</span><span class='op'>|</span> <span class='id identifier rubyid_e'>e</span><span class='lbracket'>[</span><span class='id identifier rubyid_i'>i</span><span class='rbracket'>]</span> <span class='rbrace'>}</span> <span class='rbrace'>}</span>
 <span class='kw'>end</span></pre>
     </td>
@@ -508,8 +512,6 @@ Extract header and series.</p>
       <pre class="lines">
 
 
-43
-44
 45
 46
 47
@@ -528,10 +530,12 @@ Extract header and series.</p>
 60
 61
 62
-63</pre>
+63
+64
+65</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/dsv.rb', line 43</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/dsv.rb', line 45</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_validate_headers'>validate_headers</span><span class='lparen'>(</span><span class='id identifier rubyid_headers'>headers</span><span class='comma'>,</span> <span class='id identifier rubyid_series'>series</span><span class='rparen'>)</span>
   <span class='comment'># Warn if header contains nil
@@ -564,7 +568,7 @@ Extract header and series.</p>
 </div>
 
       <div id="footer">
-  Generated on Mon Dec 28 06:17:17 2026 by
+  Generated on Thu Dec 31 00:34:38 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>
