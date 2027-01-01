@@ -365,6 +365,7 @@ module YouPlot
 
       when :histogram, :hist
         sub_parser_add_symbol
+        sub_parser_add_xscale
         sub_parser.on_head('--closed STR', String, 'side of the intervals to be closed [left]') do |v|
           params.closed = v
         end
