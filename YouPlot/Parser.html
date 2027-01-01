@@ -1652,7 +1652,8 @@
 422
 423
 424
-425</pre>
+425
+426</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 333</span>
@@ -1692,6 +1693,7 @@
 
   <span class='kw'>when</span> <span class='symbol'>:histogram</span><span class='comma'>,</span> <span class='symbol'>:hist</span>
     <span class='id identifier rubyid_sub_parser_add_symbol'>sub_parser_add_symbol</span>
+    <span class='id identifier rubyid_sub_parser_add_xscale'>sub_parser_add_xscale</span>
     <span class='id identifier rubyid_sub_parser'>sub_parser</span><span class='period'>.</span><span class='id identifier rubyid_on_head'>on_head</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>--closed STR</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='const'>String</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>side of the intervals to be closed [left]</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_v'>v</span><span class='op'>|</span>
       <span class='id identifier rubyid_params'>params</span><span class='period'>.</span><span class='id identifier rubyid_closed'>closed</span> <span class='op'>=</span> <span class='id identifier rubyid_v'>v</span>
     <span class='kw'>end</span>
@@ -1908,7 +1910,6 @@
       <pre class="lines">
 
 
-427
 428
 429
 430
@@ -1945,10 +1946,11 @@
 461
 462
 463
-464</pre>
+464
+465</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 427</span>
+      <pre class="code"><span class="info file"># File 'lib/youplot/parser.rb', line 428</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_parse_options'>parse_options</span><span class='lparen'>(</span><span class='id identifier rubyid_argv'>argv</span> <span class='op'>=</span> <span class='const'>ARGV</span><span class='rparen'>)</span>
   <span class='comment'># keep original ARGV intact.
@@ -2550,7 +2552,7 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Dec 31 00:34:38 2026 by
+  Generated on Fri Jan  1 15:18:54 2027 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>
