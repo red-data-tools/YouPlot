@@ -61,6 +61,13 @@ class YouPlotSimpleTest < Test::Unit::TestCase
     assert_equal fixture('simple-histogram.txt'), @stderr_file.read
   end
 
+  %w[hist histogram].each do |command|
+    test "#{command} with logarithmic frequency" do
+      YouPlot::Command.new([command, '--xscale', 'log10']).run
+      assert_include @stderr_file.read, 'Frequency [log10]'
+    end
+  end
+
   test :lineplot do
     YouPlot::Command.new(['lineplot']).run
     assert_equal fixture('simple-lineplot.txt'), @stderr_file.read

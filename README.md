@@ -76,6 +76,8 @@ echo -e "from numpy import random;" \
   <img alt="histogram" src="https://user-images.githubusercontent.com/5798442/101999820-21cafc00-3d24-11eb-86db-e410d19b07df.png">
 </p>
 
+Use `uplot hist --xscale log10` to plot frequencies on a logarithmic scale. The bin boundaries stay the same.
+
 ### lineplot
 
 ```sh
