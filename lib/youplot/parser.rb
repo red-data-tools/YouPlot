@@ -124,12 +124,13 @@ module YouPlot
         parser.on_tail('') # Add a blank line at the end
         parser.separator('')
         parser.on('Common options:')
-        parser.on('-O', '--pass [FILE]', 'file to output input data to [stdout]',
-                  'for inserting YouPlot in the middle of Unix pipes') do |v|
+        parser.on('-O', '--pass [FILE]',
+                  'pass input data to FILE or stdout if FILE is omitted') do |v|
           options[:pass] = v.nil? || v == '-' ? $stdout : v
         end
-        parser.on('-o', '--output [FILE]', 'file to output plots to [stdout]',
-                  'If no option is specified, plot will print to stderr') do |v|
+        parser.on('-o', '--output [FILE]',
+                  'write the plot to FILE or stdout if FILE is omitted',
+                  '(default without --output: stderr)') do |v|
           options[:output] = v.nil? || v == '-' ? $stdout : v
         end
         parser.on('-d', '--delimiter DELIM', String, 'use DELIM instead of [TAB] for field delimiter') do |v|
@@ -167,10 +168,10 @@ module YouPlot
         parser.on('--padding INT', Numeric, 'space of the left and right of the plot') do |v|
           params.padding = v
         end
-        parser.on('-c', '--color VAL', String, 'color of the drawing') do |v|
+        parser.on('-c', '--color VAL', String, 'color name or palette index 0..255') do |v|
           params.color = v =~ /\A[0-9]+\z/ ? v.to_i : v.to_sym
         end
-        parser.on('--[no-]labels', TrueClass, 'hide the labels') do |v|
+        parser.on('--[no-]labels', TrueClass, 'show or hide plot labels') do |v|
           params.labels = v
         end
         parser.on('-p', '--progress', TrueClass, 'progressive mode [experimental]') do |v|
@@ -210,7 +211,7 @@ module YouPlot
           Version: #{YouPlot::VERSION} (using UnicodePlot #{UnicodePlot::VERSION})
           Source:  https://github.com/red-data-tools/YouPlot
 
-          Usage:   uplot <command> [options] <in.tsv>
+          Usage:   uplot <command> [options] [FILE ...]
 
           Commands:
               barplot    bar           draw a horizontal barplot
@@ -316,8 +317,8 @@ module YouPlot
 
     def sub_parser_add_fmt_xyxy
       sub_parser.on_head('--fmt STR', String,
-                         'xyxy : header is like x1, y1, x2, y2, x3, y3...',
-                         'xyy  : header is like x, y1, y2, y2, y3...') do |v|
+                         'xyy  = x, y1, y2, y3, ... (default)',
+                         'xyxy = x1, y1, x2, y2, ...') do |v|
         options[:fmt] = v
       end
     end
@@ -335,7 +336,7 @@ module YouPlot
       sub_parser.banner = \
         <<~MSG
 
-          Usage: YouPlot #{command} [options] <in.tsv>
+          Usage: uplot #{command} [options] [FILE ...]
 
           Options for #{command}:
         MSG
